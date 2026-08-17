@@ -1,0 +1,10 @@
+# Datasets and large binary files
+dataset/
+*.h5
+*.npy
+
+# Python cache & temporary files
+__pycache__/
+*.pyc
+tempCodeRunnerFile.py
+.pytest_cache/
