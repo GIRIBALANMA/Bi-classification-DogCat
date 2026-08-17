@@ -1,0 +1,9 @@
+# Core Machine Learning & Deep Learning
+tensorflow>=2.10.0
+
+# Scientific Computing & Data Processing
+numpy>=1.21.0
+scikit-learn>=1.0.0
+
+# Image Processing
+Pillow>=9.0.0

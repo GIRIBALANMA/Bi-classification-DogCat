@@ -1,9 +1,23 @@
+import tensorflow as tf
 from tensorflow import keras
 from tensorflow.keras import layers
-from config import IMG_SIZE
+
+try:
+    from config import IMG_SIZE
+except ImportError:
+    from ..config import IMG_SIZE
 
 
 def create_model(img_size=IMG_SIZE):
+    """
+    Constructs and compiles the CNN architecture with inline data augmentation.
+    
+    Args:
+        img_size: Input spatial dimension (height and width).
+        
+    Returns:
+        Compiled tf.keras.Model.
+    """
     data_augmentation = keras.Sequential([
         layers.RandomFlip("horizontal"),
         layers.RandomRotation(0.2),

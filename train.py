@@ -1,3 +1,11 @@
+import os
+import sys
+
+# Bootstrap project root directory into sys.path
+PROJECT_ROOT = os.path.dirname(os.path.abspath(__file__))
+if PROJECT_ROOT not in sys.path:
+    sys.path.insert(0, PROJECT_ROOT)
+
 import numpy as np
 from sklearn.model_selection import train_test_split
 
@@ -21,6 +29,7 @@ def run_training(
     model_save_path=DEFAULT_MODEL_PATH,
     predictions_save_path=DEFAULT_PREDICTIONS_PATH,
 ):
+    """Orchestrates model training, evaluation on validation split, and test set inference."""
     print("=" * 60)
     print("SYSTEM CHECK")
     print("=" * 60)

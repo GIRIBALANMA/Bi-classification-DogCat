@@ -1,7 +1,14 @@
 """
 Legacy wrapper for training the model.
-Delegates to train.run_training().
+Delegates execution to train.run_training().
 """
+import os
+import sys
+
+PROJECT_ROOT = os.path.dirname(os.path.abspath(__file__))
+if PROJECT_ROOT not in sys.path:
+    sys.path.insert(0, PROJECT_ROOT)
+
 from train import run_training
 
 if __name__ == "__main__":

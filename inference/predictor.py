@@ -3,19 +3,25 @@ import sys
 import numpy as np
 from PIL import Image
 from tensorflow import keras
-from config import IMG_SIZE, DEFAULT_MODEL_PATH
+
+try:
+    from config import IMG_SIZE, DEFAULT_MODEL_PATH
+except ImportError:
+    from ..config import IMG_SIZE, DEFAULT_MODEL_PATH
 
 
 class DogCatPredictor:
+    """Inference engine for loading trained Dog/Cat model and predicting image labels."""
+
     def __init__(self, model_path=DEFAULT_MODEL_PATH):
-        """Initialize predictor with trained model"""
+        """Initialize predictor with trained model."""
         self.IMG_SIZE = IMG_SIZE
         self.model_path = model_path
         self.model = None
         self.load_model()
     
     def load_model(self):
-        """Load the trained model"""
+        """Load the trained model from disk."""
         if not os.path.exists(self.model_path):
             print(f"❌ Error: Model file '{self.model_path}' not found!")
             print("Please run 'python train.py' first to train the model.")
@@ -26,7 +32,7 @@ class DogCatPredictor:
         print("✓ Model loaded successfully!\n")
     
     def preprocess_image(self, image_path):
-        """Load and preprocess a single image"""
+        """Load and preprocess a single image file into normalized numpy array batch."""
         if not os.path.exists(image_path):
             raise FileNotFoundError(f"Image not found: {image_path}")
         
@@ -39,14 +45,14 @@ class DogCatPredictor:
     
     def predict(self, image_path, verbose=True):
         """
-        Predict if image is a dog or cat
+        Predict if an image contains a Dog or a Cat.
         
         Args:
-            image_path: Path to the image file
-            verbose: Print results (default True)
+            image_path: Path to the target image file.
+            verbose: If True, prints prediction results to console.
         
         Returns:
-            dict with 'class', 'confidence', and 'raw_score'
+            Dict containing 'class', 'confidence', and 'raw_score'.
         """
         img_array = self.preprocess_image(image_path)
         prediction = self.model.predict(img_array, verbose=0)[0][0]
@@ -73,7 +79,7 @@ class DogCatPredictor:
         return result
     
     def predict_batch(self, image_paths):
-        """Predict multiple images at once"""
+        """Predict multiple image files in batch."""
         results = []
         print(f"Predicting {len(image_paths)} images...\n")
         

@@ -1,10 +1,46 @@
-# Datasets and large binary files
+# Datasets & Heavy Assets
 dataset/
 *.h5
 *.npy
 
-# Python cache & temporary files
+# Python Cache & Bytecode
 __pycache__/
-*.pyc
-tempCodeRunnerFile.py
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual Environments
+venv/
+.venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+
+# Testing & Coverage
 .pytest_cache/
+.coverage
+htmlcov/
+
+# IDE & Editor Scratch Files
+.vscode/
+.idea/
+*.swp
+*.swo
+tempCodeRunnerFile.py

@@ -1,8 +1,13 @@
 import tensorflow as tf
-from config import IMG_SIZE, BATCH_SIZE
+
+try:
+    from config import IMG_SIZE, BATCH_SIZE
+except ImportError:
+    from ..config import IMG_SIZE, BATCH_SIZE
 
 
 def load_and_preprocess_image(path, img_size=IMG_SIZE):
+    """Reads image file, decodes JPEG, resizes to target dimension, and normalizes pixels to [0, 1]."""
     img = tf.io.read_file(path)
     img = tf.image.decode_jpeg(img, channels=3)
     img = tf.image.resize(img, (img_size, img_size))
@@ -11,6 +16,7 @@ def load_and_preprocess_image(path, img_size=IMG_SIZE):
 
 
 def create_labeled_dataset(image_paths, labels, img_size=IMG_SIZE, batch_size=BATCH_SIZE, training=True):
+    """Creates a batched tf.data.Dataset with images and labels."""
     dataset = tf.data.Dataset.from_tensor_slices((image_paths, labels))
 
     if training:
@@ -25,6 +31,7 @@ def create_labeled_dataset(image_paths, labels, img_size=IMG_SIZE, batch_size=BA
 
 
 def create_unlabeled_dataset(image_paths, img_size=IMG_SIZE, batch_size=BATCH_SIZE):
+    """Creates a batched tf.data.Dataset for unlabeled test images."""
     dataset = tf.data.Dataset.from_tensor_slices(image_paths)
 
     dataset = dataset.map(
