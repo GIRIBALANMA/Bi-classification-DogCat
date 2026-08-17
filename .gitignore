@@ -1,7 +1,5 @@
-# Datasets & Heavy Assets
+# Datasets (Ignored)
 dataset/
-*.h5
-*.npy
 
 # Python Cache & Bytecode
 __pycache__/
